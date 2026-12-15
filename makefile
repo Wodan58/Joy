@@ -1,13 +1,13 @@
 #
 #   module  : makefile
-#   version : 1.22
-#   date    : 02/09/26
+#   version : 1.23
+#   date    : 12/12/26
 #
 .POSIX:
 .SUFFIXES:
 
 CC = gcc
-CF = -DNOBDW -I. -O3 -Wall -Wextra -Wpedantic -Werror -Wno-unused-parameter
+CF = -DNOBDW -I. -O3 -Wall -Wextra -pedantic -Werror -Wno-unused-parameter
 LF = -lm
 CFLAGS = $(CF) -DCOMP="\"$(CF)\"" -DLINK="\"$(LF)\"" -DVERS="\"NOBDW Release 1.0\""
 HDRS = globals.h
@@ -29,4 +29,4 @@ clean:
 .SUFFIXES: .c .o
 
 .c.o:
-	$(CC) -o$@ $(CFLAGS) -c $<
+	$(CC) $(CFLAGS) -c $<

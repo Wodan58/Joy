@@ -1,7 +1,7 @@
 #
 #   module  : CMakeLists.txt
-#   version : 1.39
-#   date    : 02/09/26
+#   version : 1.40
+#   date    : 12/12/26
 #
 cmake_minimum_required(VERSION 3.28)
 project(Joy VERSION 1.0)
@@ -27,20 +27,22 @@ else()
 		    WORKING_DIRECTORY ${CMAKE_SOURCE_DIR}
 		    COMMAND sh prims.sh .
 		    COMMAND sh table.sh .)
-  set(CF "-DNOBDW -I.. -Wall -Wextra -Wpedantic -Werror -Wno-unused-parameter -Wno-unused-result")
+  set(CF "-DNOBDW -I.. -Wall -Wextra -pedantic -Werror -Wno-unused-parameter -Wno-unused-result")
   if("${CMAKE_BUILD_TYPE}" STREQUAL "Release")
     set(CMAKE_C_FLAGS_RELEASE "${CMAKE_C_FLAGS_RELEASE} ${CF}")
     add_definitions(-DCOMP="\\"${CMAKE_C_FLAGS_RELEASE}\\"")
   else()
     set(CMAKE_C_FLAGS_DEBUG	# debug, enabling coverage
-  "${CMAKE_C_FLAGS_DEBUG} ${CF} -O0 --coverage -fprofile-arcs -ftest-coverage")
+  "${CMAKE_C_FLAGS_DEBUG} ${CF} -g -O0 --coverage -fprofile-arcs -ftest-coverage")
     set(CMAKE_EXE_LINKER_FLAGS "${CMAKE_EXE_LINKER_FLAGS} --coverage")
     add_definitions(-DCOMP="\\"${CMAKE_C_FLAGS_DEBUG}\\"")
   endif()
   target_link_libraries(joy m)
   if(RUN_TESTS)
     add_subdirectory(lib)
+#   add_subdirectory(test)
     add_subdirectory(test2)
+#   add_subdirectory(test3)
     add_subdirectory(test4)
   endif()
 endif()

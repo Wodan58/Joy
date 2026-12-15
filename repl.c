@@ -1,7 +1,7 @@
 /*
  *  module  : repl.c
- *  version : 1.2
- *  date    : 10/11/24
+ *  version : 1.3
+ *  date    : 12/12/26
  */
 #include "globals.h"
 
@@ -18,7 +18,7 @@ static void writedump(pEnv env, Index n, FILE *fp)
 	writefactor(env, n, fp);
 	POP(n);
 	if (n)
-	    putc(' ', fp);
+	    putc(' ', fp);	/* LCOV_EXCL_LINE */
     }
     putc('\n', fp);
 }

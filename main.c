@@ -1,8 +1,8 @@
 /* FILE: main.c */
 /*
  *  module  : main.c
- *  version : 1.118
- *  date    : 02/05/26
+ *  version : 1.119
+ *  date    : 12/12/26
  */
 
 /*
@@ -492,7 +492,10 @@ start:
     /*
      * (re)initialize code.
      */
-    env.prog = 0;		/* clear program, just to be sure */
+    env.prog = env.conts = 0;	/* clear program, just to be sure */
+#ifdef NOBDW
+    env.dump = env.dump1 = env.dump2 = env.dump3 = env.dump4 = env.dump5 = 0;
+#endif
 #if defined(BYTECODE) || defined(COMPILER) || defined(RUNBYTES)
     if (!joy) {			/* interprete or compile bytecode */
 	readbyte(&env, fp);
@@ -552,11 +555,13 @@ static void stats(pEnv env)
     printf("%.0f milliseconds CPU to execute\n",
 	   diff * 1000 / CLOCKS_PER_SEC);
 #ifdef NOBDW
+/* LCOV_EXCL_START */
     if (diff && env->gc_clock) {
 	perc = env->gc_clock * 100.0 / diff;
 	printf("%.0f milliseconds CPU for gc (=%.0f%%)\n",
 		env->gc_clock * 1000.0 / CLOCKS_PER_SEC, perc);
     }
+/* LCOV_EXCL_STOP */
 #endif
     printf("%.0f nodes used\n", env->nodes);
 #ifdef NOBDW

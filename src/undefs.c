@@ -1,7 +1,7 @@
 /*
     module  : undefs.c
-    version : 1.8
-    date    : 09/26/24
+    version : 1.2
+    date    : 09/23/26
 */
 #ifndef UNDEFS_C
 #define UNDEFS_C
@@ -12,17 +12,16 @@ Q0  OK  1110  undefs  :  ->  [..]
 */
 void undefs_(pEnv env)
 {
-    int i, j;
     Entry ent;
-    Index *my_dump;
+    Index temp;
+    size_t i, j;
 
     NULLARY(LIST_NEWNODE, 0);
-    my_dump = &nodevalue(env->stck).lis;
-    for (i = 0, j = vec_size(env->symtab); i < j; i++) {
+    for (i = 1, j = vec_size(env->symtab); i < j; i++) {
 	ent = vec_at(env->symtab, i);
 	if (ent.name[0] && ent.name[0] != '_' && !ent.u.body) {
-	    *my_dump = STRING_NEWNODE(ent.name, 0);
-	    my_dump = &nextnode1(*my_dump);
+	    temp = STRING_NEWNODE(ent.name, nodevalue(env->stck).lis);
+	    nodevalue(env->stck).lis = temp;
 	}
     }
 }

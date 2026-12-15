@@ -1,8 +1,8 @@
 /* FILE: interp.c */
 /*
  *  module  : interp.c
- *  version : 1.92
- *  date    : 02/09/26
+ *  version : 1.93
+ *  date    : 09/24/26
  */
 
 /*
@@ -139,6 +139,7 @@ int is_valid_C_identifier(char *str)
 }
 #endif
 
+#ifndef COMPILER
 /* Illegal opcode execution request */
 void do_illegal(pEnv env)
 {
@@ -191,6 +192,7 @@ static proc_t opcodes[] = {
     id_,
     id_
 };
+#endif
 
 void exeterm(pEnv env, Index n)
 {
