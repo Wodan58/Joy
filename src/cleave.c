@@ -1,7 +1,7 @@
 /*
     module  : cleave.c
-    version : 1.6
-    date    : 09/17/24
+    version : 1.7
+    date    : 12/15/26
 */
 #ifndef CLEAVE_C
 #define CLEAVE_C
@@ -17,9 +17,11 @@ void cleave_(pEnv env)
     SAVESTACK;
     env->stck = SAVED3;
     exeterm(env, nodevalue(SAVED2).lis);	/* [P1] */
+    CHECKSTACK("cleave");
     env->dump1 = newnode2(env, env->stck, env->dump1);	/* X1 */
     env->stck = SAVED3;
     exeterm(env, nodevalue(SAVED1).lis);	/* [P2] */
+    CHECKSTACK("cleave");
     env->dump1 = newnode2(env, env->stck, env->dump1);	/* X2 */
     env->stck = env->dump1;
     env->dump1 = nextnode2(env->dump1);
